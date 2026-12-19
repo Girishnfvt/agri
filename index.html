@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>NFVT Team — Vestige Agri Guide (Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginOv">
+  <div class="lbg">
+    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1920&q=80" alt="">
+    <div class="lparts" id="lparts"></div>
+  </div>
+  <div class="lcard">
+    <div class="lc-logo">
+      <img src="https://i.postimg.cc/HkpQdq37/vestige.png" alt="Vestige">
+      <div class="lc-badge">NFVT Team</div>
+      <h1 class="lc-title">Vestige Agri Guide</h1>
+      <p class="lc-sub">Crop stage schedules, products &amp; pest solutions</p>
+    </div>
+    <div class="lcerr" id="lcerr">
+      <i class="fas fa-exclamation-circle"></i>
+      <span id="lcerrT">Invalid password</span>
+    </div>
+    <form onsubmit="return doLogin(event)">
+      <div class="lfg"><label class="lfl">Username</label><div class="lfw"><input class="lfi" id="lU" type="text" placeholder="Enter your name" required autocomplete="off"><i class="fas fa-user lfic"></i></div></div>
+      <div class="lfg"><label class="lfl">Password</label><div class="lfw"><input class="lfi" id="lP" type="password" placeholder="Enter password" required autocomplete="off"><i class="fas fa-lock lfic"></i><button type="button" class="lft" onclick="togP()" aria-label="Toggle password"><i class="fas fa-eye" id="tIco"></i></button></div></div>
+      <button type="submit" class="lfb">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- TOP LANGUAGE BAR -->
+<div class="langbar" id="langbar">
+  <div class="langbar-inner">
+    <div class="langbar-brand"><img src="https://i.postimg.cc/HkpQdq37/vestige.png" alt="Vestige"><div class="langbar-wc"><span class="langbar-w" id="hdrW">Welcome</span><span class="langbar-u" id="hdrU">User</span></div></div>
+    <div class="langbar-mid"><span class="langbar-lbl" id="langLbl">Language:</span><div class="lang-pills" id="langPills"><button class="lang-pill act" data-lang="en" onclick="setL('en')">English</button><button class="lang-pill" data-lang="ta" onclick="setL('ta')">தமிழ்</button><button class="lang-pill" data-lang="ml" onclick="setL('ml')">മലയാളം</button><button class="lang-pill" data-lang="kn" onclick="setL('kn')">ಕನ್ನಡ</button><button class="lang-pill" data-lang="te" onclick="setL('te')">తెలుగు</button><button class="lang-pill" data-lang="hi" onclick="setL('hi')">हिन्दी</button></div></div>
+    <button class="langbar-out" onclick="doOut()"><i class="fas fa-sign-out-alt"></i> <span id="logoutLbl">Logout</span></button>
+  </div>
+</div>
+
+<!-- BG -->
+<div class="bgs"><div class="bgorb"></div><div class="bgorb"></div></div>
+
+<!-- RIBBON -->
+<div class="ribbon"><b id="ribbonTxt"><b>For reference only.</b> Follow label instructions. Consult local agriculture officer for specific crop advice.</b></div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track" id="marqueeTrack">
+    <span><i class="fas fa-leaf"></i> <span id="mq1">Vestige Agri Guide — Dec 2026</span></span>
+    <span><i class="fas fa-seedling"></i> <span id="mq2">Crop-wise stage schedules with exact mix recipes</span></span>
+    <span><i class="fas fa-flask"></i> <span id="mq3">Vestige Agri + Chemical products</span></span>
+    <span><i class="fas fa-bug"></i> <span id="mq4">Pest &amp; disease solutions included</span></span>
+  </div>
+</div>
+
+<!-- TAB 1: CROP STAGES (stage-by-stage mix recipes) -->
+<div class="tc act" id="t1">
+  <div class="fgh">
+    <div class="fgh-bg"><img src="https://images.unsplash.com/photo-1574943323819-0399717777c0?w=1600&q=80" alt="" onerror="this.style.display='none'"><div class="fgh-ov"></div></div>
+    <div class="fgh-c"><h2 id="csTi">Crop Stage Schedules</h2><p class="fsub" id="csSu">Select a crop to see stage-by-stage mix recipes.</p></div>
+  </div>
+  <div class="crop-selector-wrap">
+    <div class="crop-tabs" id="cropTabs"></div>
+  </div>
+  <div class="psec">
+    <div id="stageSchedule"></div>
+  </div>
+</div>
+
+<!-- TAB 2: PRODUCTS -->
+<div class="tc" id="t2">
+  <div class="fgh">
+    <div class="fgh-bg"><img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=1600&q=80" alt="" onerror="this.style.display='none'"><div class="fgh-ov gold"></div></div>
+    <div class="fgh-c"><h2 id="prTi">All Products</h2><p class="fsub" id="prSu">Vestige Agri products + Chemical fertilizers.</p></div>
+  </div>
+  <div class="sw" style="margin-bottom:16px"><div class="sb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="prSIn" type="text" aria-label="Search products"><button class="sc" id="prCB" onclick="clrPr()">✕</button></div></div>
+  <div class="prfilter" id="prFilter"></div>
+  <div class="psec"><div class="prgrid" id="prGr"></div></div>
+</div>
+
+<!-- TAB 3: PEST & DISEASE -->
+<div class="tc" id="t3">
+  <div class="fgh">
+    <div class="fgh-bg"><img src="https://images.unsplash.com/photo-1591286693544-444d48a3f54a?w=1600&q=80" alt="" onerror="this.style.display='none'"><div class="fgh-ov red"></div></div>
+    <div class="fgh-c"><h2 id="pdTi">Pest &amp; Disease Solutions</h2><p class="fsub" id="pdSu">Identify the problem — get the right solution.</p></div>
+  </div>
+  <div class="sw" style="margin-bottom:16px"><div class="sb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="pdSIn" type="text" aria-label="Search pest"><button class="sc" id="pdCB" onclick="clrPd()">✕</button></div></div>
+  <div class="pdsec"><div class="pdgrid" id="pdGr"></div></div>
+</div>
+
+<!-- TAB 4: SAFETY & COST -->
+<div class="tc" id="t4">
+  <div class="fgh">
+    <div class="fgh-bg"><img src="https://images.unsplash.com/photo-1582281298055-e25e84e54299?w=1600&q=80" alt="" onerror="this.style.display='none'"><div class="fgh-ov orange"></div></div>
+    <div class="fgh-c"><h2 id="sfTi">Safety Rules &amp; Cost</h2><p class="fsub" id="sfSu">Tank-mixing guidelines &amp; 1-acre cost breakdown.</p></div>
+  </div>
+  <div class="sfsec">
+    <h3 id="sfRh">Tank-Mixing Safety Rules</h3>
+    <div class="safetygrid" id="safetyGrid"></div>
+  </div>
+  <div class="sfsec">
+    <h3 id="sfCh">1-Acre Cost Breakdown</h3>
+    <div id="costTable" class="cost-wrap"></div>
+  </div>
+  <div class="sfsec">
+    <h3 id="sfLh">Resources &amp; Links</h3>
+    <div class="resgrid-tab" id="resGrTab"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav" id="bnav">
+  <button class="bnav-b act" onclick="swTab(1)" aria-label="Stages"><i class="fas fa-seedling"></i><span id="bn1">Stages</span></button>
+  <button class="bnav-b" onclick="swTab(2)" aria-label="Products"><i class="fas fa-flask"></i><span id="bn2">Products</span></button>
+  <button class="bnav-b" onclick="swTab(3)" aria-label="Pest"><i class="fas fa-bug"></i><span id="bn3">Pest</span></button>
+  <button class="bnav-b" onclick="swTab(4)" aria-label="Safety"><i class="fas fa-shield-halved"></i><span id="bn4">Safety</span></button>
+</nav>
+
+<footer id="ftT">Dosage from Vestige Agri leaflets (Dec 2026). Admin: NFVT Team. Always read product label before use.</footer>
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toT"></span></div>
+<script src="script.js"></script>
+</body>
+</html>
